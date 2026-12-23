@@ -92,6 +92,9 @@ class _FlutwireOverlayState extends State<FlutwireOverlay> {
   @override
   Widget build(BuildContext context) {
     return Stack(
+      // Widget selection gives this overlay loose constraints. Keep the app
+      // full size even when the floating button is hidden or has no session.
+      fit: StackFit.expand,
       children: [
         // Laid out the same way whether or not there is a session and a dock,
         // so that the app is never rebuilt when one arrives.
